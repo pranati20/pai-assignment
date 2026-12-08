@@ -1,0 +1,22 @@
+{
+  "raw_rows": 38765,
+  "missing_values": {
+    "member_number": 0,
+    "date": 0,
+    "item": 0
+  },
+  "rows_dropped_missing": 0,
+  "invalid_member_numbers": 0,
+  "invalid_dates": 0,
+  "items_standardised": 823,
+  "items_whitespace_fixed": 440,
+  "items_case_fixed": 383,
+  "exact_duplicate_rows": 759,
+  "duplicate_strategy": "aggregate",
+  "clean_rows": 38006,
+  "baskets": 14963,
+  "members": 3898,
+  "items": 167,
+  "date_min": "2014-01-01",
+  "date_max": "2015-12-30"
+}
