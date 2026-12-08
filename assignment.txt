@@ -1,0 +1,203 @@
+
+Coursework Brief 
+
+ 
+
+ 
+
+Don’t use the content from this assessment in your dissertation 
+
+ 
+
+Task: Supermarket Basket Data Management and AI-Ready Analytics System 
+
+ 
+
+Scenario 
+
+A supermarket management team has collected basket-level transaction data showing which registered members purchased which items on specific dates. The dataset contains three fields: Member number, Date, and itemDescription. The supermarket wants to understand purchasing behaviour, item popularity, repeat purchases, basket patterns, and relationships between items. 
+
+You have been asked to design and implement a Python application that can load, clean, store, retrieve, analyse, visualise, and manage this basket data. The application should support practical decision-making while demonstrating professional software development for AI-ready data workflows. 
+
+Main Task 
+
+Design and implement a complete Python application called Supermarket Basket Data Management and AI-Ready Analytics System. The system must use the provided supermarket basket dataset as its main data source. It should allow users to import the dataset, clean and validate it, store it in a relational database, retrieve records using SQL, analyse basket activity, apply an appropriate data structure and algorithm, and present outputs using tables, charts, or a simple dashboard. 
+
+Required System Features 
+
+1. Software Design and Object-Oriented Programming 
+
+Your solution must demonstrate good software engineering practice and object-oriented programming. The code should be modular, readable, maintainable, and organised using appropriate classes and methods. Responsibility should be separated across components such as data loading, cleaning, database management, SQL querying, analytics, algorithms, visualisation, exporting, logging, and user interaction. 
+
+Possible classes include DataLoader, DataCleaner, DatabaseManager, BasketRepository, BasketAnalytics, AlgorithmService, VisualisationService, ReportExporter, ActivityLogger, and UserInterface. You may use different class names, but your design must show clear object-oriented thinking and reusable code. 
+
+2. Data Loading, Cleaning, and Preparation 
+
+Load the supermarket basket dataset from CSV and validate that the required columns are present. 
+
+Check for missing values, duplicate records, inconsistent item names, and invalid dates. 
+
+Convert the Date column into an appropriate date format. 
+
+Create a basket or transaction identifier using Member_number and Date. 
+
+Group items bought by the same member on the same date into a basket. 
+
+Explain how duplicate rows are handled, because repeated member-date-item rows may represent either duplicate entries or multiple purchases. 
+
+3. SQL Database Design and CRUD Operations 
+
+Store the cleaned data in a relational database such as SQLite, MySQL, or PostgreSQL. A suitable schema may include tables for members, items, transactions, and basket_items. Your system should create tables, insert cleaned records, retrieve records, search by member, item, date or date range, update records, delete records, and generate summary queries. Use appropriate primary keys and foreign keys, and consider indexes for member, date, and item searches. 
+
+4. Basket Analytics and AI-Ready Insights 
+
+Your system should generate useful insights from the basket dataset using Python and SQL. At minimum, it should produce: 
+
+total number of records, unique members, unique items, and baskets/transactions; 
+
+most and least frequently purchased items; 
+
+most active members and number of purchases per member; 
+
+daily or monthly basket activity; 
+
+basket size analysis; 
+
+common item combinations; 
+
+simple “customers who bought this also bought...” insights. 
+
+The system should allow filtering by at least three criteria, such as member number, item description, date, date range, basket size, month, year, or item frequency. 
+
+5. Data Structures and Algorithms 
+
+Your solution must include at least one advanced data structure beyond simple lists and dictionaries. The data structure must be appropriate for the supermarket basket scenario and must have at least one algorithm operating on it. You may choose one of the following options or justify an alternative.  
+
+Option 
+
+Data Structure 
+
+Possible Algorithm/Insight 
+
+A 
+
+Item co-occurrence graph 
+
+Items are nodes; edges show items bought together. Use traversal, highly connected items, or related-item recommendation. 
+
+B 
+
+Priority queue or heap 
+
+Rank top-k items, active members, largest baskets, or item combinations efficiently. 
+
+C 
+
+Tree-based search structure 
+
+Organise transactions by date, basket size, or member. Use insertion, traversal, searching, or range queries. 
+
+You must explain why the data structure is appropriate, how data is represented, which algorithm was implemented, what output it produces, and its efficiency using Big-O notation where appropriate. 
+
+6. Presentation, Visualisation, and Output 
+
+Your system should provide a simple user-facing presentation layer, such as a command-line menu, structured Jupyter Notebook, simple GUI, or Streamlit dashboard. Users should be able to load or refresh the dataset, view cleaned records, run SQL queries, filter basket data, perform CRUD operations, generate statistics, run the selected algorithm, export outputs, and view visualisations. 
+
+Produce at least three visual outputs, such as a bar chart of most frequently purchased items, line chart of baskets over time, bar chart of most active members, histogram of basket sizes, monthly purchase trend chart, or item co-occurrence graph. 
+
+7. Extension Features 
+
+Include at least three of the following extension features: export filtered data to CSV; export reports to CSV or Excel; log user activity; handle invalid inputs; add, update, or delete basket records; use a configuration file; include unit tests; provide a README file. 
+
+Expected Deliverables 
+
+Python source code. 
+
+Database file or SQL schema. 
+
+Cleaned dataset or exported database records. 
+
+Screenshots showing the system running. 
+
+Example SQL queries and outputs. 
+
+Example charts and analytical summaries. 
+
+Evidence of the implemented data structure and algorithm. 
+
+Reflective report. 
+
+README file with installation and execution instructions. 
+
+Important Dataset Note 
+
+The provided dataset contains only basket transaction records. It does not contain price, revenue, profit, branch, city, gender, payment method, customer type, or rating. Therefore, analysis should focus on basket behaviour, member activity, transaction dates, item frequency, basket size, and item relationships rather than financial sales performance. 
+
+ 
+
+Reflective Report Guidance 
+
+Your reflective report should critically document the design, development, testing, and evaluation of your supermarket basket analytics system. 
+
+1. Project Overview 
+
+Introduce the supermarket basket scenario, dataset, purpose of the application, and main features implemented. Explain how the system supports basket analysis, item relationship analysis, customer activity exploration, and AI-ready data preparation. 
+
+2. Requirement Analysis 
+
+Discuss functional requirements such as data loading, cleaning, SQL storage and querying, filtering, CRUD operations, visualisation, algorithmic analysis, and exporting. Discuss non-functional requirements such as usability, maintainability, efficiency, reliability, scalability, error handling, and readability. 
+
+3. Software Design and Implementation 
+
+Explain how the code is organised and how object-oriented programming was applied. Describe the main classes, their responsibilities, and how they interact. Reflect on how the design supports reuse, testing, maintenance, extension, and future AI development. You may include a class diagram or architecture diagram. 
+
+4. Dataset Preparation and Database Design 
+
+Explain how the dataset was cleaned and prepared, including missing values, duplicates, date conversion, item standardisation, basket identifier creation, assumptions, and limitations. Describe the database schema, tables, fields, keys, relationships, and important SQL queries. Explain how records were inserted, retrieved, updated, and deleted. 
+
+5. Data Structures and Algorithms 
+
+Describe the advanced data structure selected and justify why it suits the basket scenario. Explain how data is represented, which algorithm was implemented, how it works, what output it produces, and its efficiency using Big-O notation. For example, explain graph nodes, edges, and weights, or how a heap supports top-k insights. 
+
+6. Analytics, Visualisation, and AI Relevance 
+
+Discuss the filters, summaries, and charts produced by the system. Explain how these outputs help supermarket staff understand basket behaviour and item relationships. Also explain how the system could support future AI applications such as recommendation systems, association rule mining, customer segmentation, intelligent dashboards, or automated retail decision support. 
+
+7. Testing and Debugging 
+
+Describe how you tested data loading, cleaning, SQL queries, CRUD operations, filtering, visualisation, and the algorithm. Discuss bugs encountered and how they were resolved. Include screenshots, test cases, or sample outputs where useful. 
+
+8. External Tools, Libraries, and AI Use 
+
+Discuss libraries and tools used, such as pandas, sqlite3 or SQLAlchemy, matplotlib, logging, pytest or unittest, Streamlit, or NetworkX. Justify your choices and compare them with alternatives. If AI tools were used, explain where and how, how outputs were checked and modified, and how academic integrity and originality were maintained. 
+
+9. Critical Reflection and Future Improvements 
+
+Evaluate what worked well, what was challenging, what could be improved, whether the selected data structure and algorithm were appropriate, and whether the database design could be improved. Consider scalability for larger datasets, including indexing, cloud databases, Dask, Spark, parallel processing, or GPU acceleration where relevant. 
+
+10. Conclusion 
+
+Summarise what the system achieved, the programming skills demonstrated, how the task supports Programming for AI, and what improvements could be made in future work. 
+
+ 
+
+ 
+
+Assessment Length/ 
+
+Word count 
+
+ 
+
+The maximum word count is 2800 words. 
+
+ 
+
+The word count figure includes quotations, tables, figures, footnotes, endnotes, in-text citations, titles, abstracts & summaries. It does not include the questions as set, or other material from the rubric or supplementary information such as tables of contents, tables of figures, tables of tables, the reference list, or bibliographies. Material submitted in an annex or appendix is also outside the word count. 
+
+ 
+
+There is +10% allowed on the word count without penalty. If you exceed the word count by more than 10% to 30%, a penalty of 10% on the original mark awarded will be applied from the original total mark but capped at the pass mark. If you exceed the word count by more than 30%, the final mark will be capped at the pass mark. 
+
+ 
+

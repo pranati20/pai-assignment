@@ -1,0 +1,9 @@
+pandas>=2.0
+matplotlib>=3.7
+streamlit>=1.40
+altair>=5.0
+openpyxl>=3.1
+tabulate>=0.9
+pytest>=7.0
+# pyarrow is installed by Streamlit. If NumPy 1.x is installed, use pyarrow<20
+# (pyarrow 20+ requires NumPy 2).
