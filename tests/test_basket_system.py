@@ -107,6 +107,20 @@ class TestDataCleaner(unittest.TestCase):
         self.assertEqual(baskets.loc["1_20150101", "total_quantity"], 4)
 
 
+class TestDataProfiler(unittest.TestCase):
+    def test_raw_and_clean_profiles(self):
+        from basket_system.data_profiler import compare, profile_clean, profile_raw
+        raw = DataLoader().load(io.StringIO(SAMPLE_CSV))
+        cleaner = DataCleaner()
+        clean = cleaner.clean(raw)
+        before, after = profile_raw(raw), profile_clean(clean)
+        self.assertEqual(before["rows"], len(raw))
+        self.assertGreater(before["items_with_uppercase"], 0)   # 'Whole Milk'
+        self.assertEqual(after["duplicate_lines"], 0)
+        self.assertEqual(after["missing_total"], 0)
+        self.assertEqual(compare(before, after).loc["Rows", "clean"], len(clean))
+
+
 class TestRepository(SystemTestCase):
     def test_tables_populated(self):
         totals = self.repo.summary("Dataset totals").iloc[0]
