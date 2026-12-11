@@ -21,6 +21,7 @@ TEXT_PRIMARY = "#191919"
 TEXT_SECONDARY = "#666666"
 GRID = "#e6e6e6"
 EDGE = "#9c9c9c"
+CHART_TEAL = "#2dd4bf"   # accent for the dark dashboard (Altair charts)
 
 
 def _style(ax, title: str, xlabel: str = "", ylabel: str = "") -> None:
@@ -156,7 +157,7 @@ class InteractiveCharts:
         tooltips = [alt.Tooltip(label, title=label_title),
                     alt.Tooltip(value, title=value_title, format=",")]
         tooltips += [alt.Tooltip(c) for c in (extra_tooltips or [])]
-        return (alt.Chart(df).mark_bar(color=SERIES_1, cornerRadiusEnd=4, height={"band": 0.75})
+        return (alt.Chart(df).mark_bar(color=CHART_TEAL, cornerRadiusEnd=4, height={"band": 0.75})
                 .encode(y=alt.Y(f"{label}:N", sort="-x", title=None),
                         x=alt.X(f"{value}:Q", title=value_title),
                         tooltip=tooltips)
@@ -166,11 +167,11 @@ class InteractiveCharts:
     def line(df: pd.DataFrame, x: str, y: str, y_title: str, time_format: str = "%b %Y") -> alt.Chart:
         hover = alt.selection_point(fields=[x], nearest=True, on="pointerover", empty=False)
         base = alt.Chart(df).encode(x=alt.X(f"{x}:T", title=None, axis=alt.Axis(format=time_format)))
-        line = base.mark_line(color=SERIES_1, strokeWidth=2)
-        points = base.mark_point(color=SERIES_1, filled=True, size=70).encode(
+        line = base.mark_line(color=CHART_TEAL, strokeWidth=2)
+        points = base.mark_point(color=CHART_TEAL, filled=True, size=70).encode(
             y=f"{y}:Q",
             opacity=alt.condition(hover, alt.value(1), alt.value(0)))
-        rule = base.mark_rule(color=EDGE).encode(
+        rule = base.mark_rule(color="#94a3c4").encode(
             opacity=alt.condition(hover, alt.value(0.6), alt.value(0)),
             tooltip=[alt.Tooltip(f"{x}:T", title="Period", format=time_format),
                      alt.Tooltip(f"{y}:Q", title=y_title, format=",")]
@@ -180,7 +181,7 @@ class InteractiveCharts:
 
     @staticmethod
     def histogram(dist: pd.DataFrame) -> alt.Chart:
-        return (alt.Chart(dist).mark_bar(color=SERIES_1, cornerRadiusEnd=4)
+        return (alt.Chart(dist).mark_bar(color=CHART_TEAL, cornerRadiusEnd=4)
                 .encode(x=alt.X("basket_size:O", title="Distinct items in basket",
                                 axis=alt.Axis(labelAngle=0)),
                         y=alt.Y("baskets:Q", title="Baskets"),
