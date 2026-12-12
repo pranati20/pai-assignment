@@ -17,7 +17,7 @@ from basket_system.basket_repository import SUMMARY_QUERIES
 from basket_system.ui_theme import apply_theme, brand, page_header
 from basket_system.visualisation import InteractiveCharts
 
-st.set_page_config(page_title="Supermarket Basket Analytics", page_icon="🛒", layout="wide")
+st.set_page_config(page_title="Supermarket Basket Analytics",layout="wide")
 apply_theme()
 
 
@@ -87,6 +87,9 @@ class DashboardUI:
                               key=f"xlsx_{key}"):
             self.system.logger.info(f"DOWNLOAD Excel {name} ({len(df)} rows)")
 
+    def audit(self, message: str) -> None:
+        self.system.logger.info(message)
+
     # ------------------------------------------------------------------- run
     def run(self) -> None:
         brand()
@@ -146,6 +149,7 @@ class DashboardUI:
             upload_clicked = st.button("Import uploaded file", disabled=upload is None)
 
         if reload_clicked or upload_clicked:
+            self.audit("dataset re-import requested")
             try:
                 with st.spinner("Loading, cleaning and storing..."):
                     self.system.import_dataset(upload if upload_clicked else None)
@@ -284,6 +288,23 @@ class DashboardUI:
             st.code(self.system.db.schema_sql(), language="sql")
 
     # ---------------------------------------------------------------------
+    def _view_basket(self, repo) -> None:
+        c = st.columns(2)
+        member = c[0].text_input("Member number", "1808", key="view_member")
+        day = c[1].date_input("Date", date(2015, 7, 21), key="view_day")
+        try:
+            code = f"{repo.validate_member_id(member)}_{day:%Y%m%d}"
+            basket = repo.get_basket(code)
+            if basket.empty:
+                st.info(f"No basket {code}. Member {member}'s baskets:")
+                st.dataframe(repo.search_by_member(member)[["basket_code", "transaction_date"]]
+                             .drop_duplicates(), hide_index=True)
+            else:
+                st.markdown(f"Basket **{code}**: {len(basket)} items")
+                st.dataframe(basket, hide_index=True, width="stretch")
+        except ValueError as exc:
+            st.error(str(exc))
+
     def page_crud(self) -> None:
         page_header("Manage records", "Create, view, update and delete basket items", "✏️")
         repo = self.system.repo
@@ -299,27 +320,14 @@ class DashboardUI:
                 if st.form_submit_button("Add to basket", type="primary"):
                     try:
                         new_id = repo.add_basket_item(member, day, item, qty)
+                        self.audit(f"CRUD add line #{new_id}: member {member}, {day}, {item} x{qty}")
                         st.success(f"Saved as basket item #{new_id}.")
                         st.dataframe(repo.get_basket(f"{int(member)}_{day:%Y%m%d}"), hide_index=True)
                     except ValueError as exc:
                         st.error(str(exc))
 
         with t_view:
-            c = st.columns(2)
-            member = c[0].text_input("Member number", "1808", key="view_member")
-            day = c[1].date_input("Date", date(2015, 7, 21), key="view_day")
-            try:
-                code = f"{repo.validate_member_id(member)}_{day:%Y%m%d}"
-                basket = repo.get_basket(code)
-                if basket.empty:
-                    st.info(f"No basket {code}. Member {member}'s baskets:")
-                    st.dataframe(repo.search_by_member(member)[["basket_code", "transaction_date"]]
-                                 .drop_duplicates(), hide_index=True)
-                else:
-                    st.markdown(f"Basket **{code}**: {len(basket)} items")
-                    st.dataframe(basket, hide_index=True, width="stretch")
-            except ValueError as exc:
-                st.error(str(exc))
+            self._view_basket(repo)
 
         with t_upd:
             line_id = st.number_input("Basket item id (see the View tab)", 1, step=1, key="upd_id")
@@ -339,6 +347,7 @@ class DashboardUI:
                             repo.update_basket_item(
                                 line_id, quantity=new_qty,
                                 item_name=None if new_item == current["item_name"] else new_item)
+                            self.audit(f"CRUD update line #{line_id} -> {new_item} x{new_qty}")
                             st.success("Updated.")
                             st.dataframe(repo.get_basket(current["basket_code"]), hide_index=True)
                         except (ValueError, LookupError) as exc:
@@ -353,6 +362,7 @@ class DashboardUI:
                 st.caption(f"{row['item_name']} in {row['basket_code']}" if row else "Not found")
                 if st.button("Delete line", disabled=row is None):
                     repo.delete_basket_item(del_id)
+                    self.audit(f"CRUD delete line #{del_id}")
                     st.success(f"Deleted line #{del_id}.")
             with c2:
                 st.markdown("**Delete a whole basket**")
@@ -360,6 +370,7 @@ class DashboardUI:
                 if st.button("Delete basket", disabled=not code.strip()):
                     try:
                         n = repo.delete_basket(code)
+                        self.audit(f"CRUD delete basket {code} ({n} lines)")
                         st.success(f"Deleted basket {code} ({n} lines).")
                     except LookupError as exc:
                         st.error(str(exc))
@@ -540,6 +551,7 @@ class DashboardUI:
         st.subheader("Recent activity log")
         log = self.system.logger.recent(100)
         st.code("\n".join(reversed(log)) or "(empty)", language=None)
+
 
 
 if __name__ == "__main__":

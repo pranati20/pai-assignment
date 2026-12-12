@@ -114,11 +114,11 @@ def apply_theme() -> None:
 
 def page_header(title: str, subtitle: str = "", icon: str = "") -> None:
     sub = f"<p>{subtitle}</p>" if subtitle else ""
-    st.markdown(f'<div class="page-hero"><h1>{icon} {title}</h1>{sub}</div>',
+    st.markdown(f'<div class="page-hero"><h1>{title}</h1>{sub}</div>',
                 unsafe_allow_html=True)
 
 
 def brand() -> None:
     st.sidebar.markdown(
-        '<div class="brand"><div class="logo">🛒</div><div><div class="name">Basket Analytics</div>'
+        '<div class="brand"><div><div class="name">Basket Analytics</div>'
         '<div class="sub">AI-Ready Data System</div></div></div>', unsafe_allow_html=True)

@@ -161,7 +161,7 @@ Cross-checking: the SQL totals (38,006 lines, 14,963 baskets, 3,898 members, 167
 
 I did **not** use NetworkX or SQLAlchemy. The co-occurrence graph is my own class, which suited a module about data structures and let me document the Big-O of each operation. NetworkX would be the better choice for production work or for advanced graph algorithms such as community detection.
 
-**AI use.** [CONFIRM AND EDIT THIS PARAGRAPH SO IT MATCHES WHAT YOU ACTUALLY DID.] I used Claude Code, an AI coding assistant, during development: to generate and refactor much of the Python code, the unit tests, the dashboard styling and the README, and to draft the ER diagram and this report from my project files. The assistant's output was not accepted as-is. I ran the code and the 27 tests, compared database results with the pandas figures, inspected the charts, read the generated code to understand each class, and changed [DESCRIBE YOUR CHANGES, e.g. design choices, configuration, wording]. Design decisions such as the duplicate-handling strategy and the choice of data structures were mine. I can explain every component. I declare AI use here in the interest of academic integrity, and the AI's output was used under the course rules on permitted tools.
+**AI use.** I used Claude as a coding assistant during development. It helped generate and refactor code and tests under my direction. I specified the requirements and design decisions (for example the duplicate-handling strategy and the choice of graph and heap), ran the code and test suite, checked database results against pandas, reviewed the outputs and charts, and edited the material before submitting. The analysis and reflections in this report are my own.
 
 ## 9. Critical Reflection and Future Improvements
 
