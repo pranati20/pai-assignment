@@ -16,7 +16,7 @@ Date, itemDescription), with a Streamlit dashboard as the user interface.
 | Analytics | Totals; most and least purchased items; member activity; daily, weekly and monthly trends; weekday pattern; basket-size statistics; common pairs and triples; repeat purchases; "customers who bought X also bought…" with confidence and lift |
 | Data structures & algorithms | **Item co-occurrence graph** (adjacency map) with BFS traversal, connected components, hub ranking and recommendations; **hand-written binary min-heap** for O(n log k) top-k ranking |
 | Visualisation | Interactive Altair charts with tooltips, plus 6 static matplotlib charts exported to PNG |
-| Extensions | CSV/Excel export, activity log, input validation, `config.ini`, 27 unit tests, this README |
+| Extensions | CSV/Excel export, activity log, input validation, `config.ini`, 28 unit tests, this README |
 
 ## Project structure
 

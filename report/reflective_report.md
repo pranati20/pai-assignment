@@ -130,7 +130,7 @@ Clean typed data, stable identifiers and a documented cleaning report are the AI
 
 ## 7. Testing and Debugging
 
-There are 27 automated tests (`python -m pytest -v`), all passing, written with `unittest` and run through pytest. Each test class builds a temporary database, so tests do not touch real data.
+There are 28 automated tests (`python -m pytest -v`), all passing, written with `unittest` and run through pytest. Each test class builds a temporary database, so tests do not touch real data.
 
 | Area | Examples of what is tested |
 |---|---|
@@ -144,7 +144,7 @@ There are 27 automated tests (`python -m pytest -v`), all passing, written with 
 
 Cross-checking: the SQL totals (38,006 lines, 14,963 baskets, 3,898 members, 167 items) match the pandas figures and the cleaning report. Charts were checked visually against the tables behind them. Screenshots of the dashboard are in the appendix.
 
-**Bugs and issues.** The main environment issue was a Streamlit dependency (`pyarrow`) requiring NumPy 2.x; pinning `pyarrow<20` resolved it and is documented in the README. [ADD: two or three bugs you personally met while running or reviewing the system and how you fixed them.]
+**Bugs and issues.** The main environment issue was a Streamlit dependency (`pyarrow`) requiring NumPy 2.x; pinning `pyarrow<20` resolved it and is documented in the README. While testing the SQL console with edge cases, I found two defects in `run_select`. First, a query ending in a `--` comment failed with "incomplete input": the query is wrapped in `SELECT * FROM (...) LIMIT n` to cap the rows, and the comment swallowed the closing bracket. Second, the single-statement check rejected a semicolon inside a string literal such as `'a;b'`, because it searched the raw text. Both failed safely (a valid query was refused and nothing unsafe got through), but they hurt usability. I fixed them by removing comments and ignoring quoted text before the checks, and added a regression test that also confirms hidden second statements are still rejected.
 
 ## 8. External Tools, Libraries and AI Use
 

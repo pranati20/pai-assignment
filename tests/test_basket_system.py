@@ -186,6 +186,18 @@ class TestRepository(SystemTestCase):
             with self.assertRaises(ValueError):
                 self.repo.run_select(bad)
 
+    def test_sql_console_comments_and_semicolons_in_strings(self):
+        # Regression: a trailing -- comment broke the LIMIT wrapper, and a ';'
+        # inside a string literal was wrongly rejected as a second statement.
+        self.assertEqual(len(self.repo.run_select("SELECT * FROM items -- all items")), 6)
+        self.assertEqual(len(self.repo.run_select("SELECT * FROM items /* note */")), 6)
+        self.assertEqual(len(self.repo.run_select(
+            "SELECT * FROM items WHERE item_name = 'a;b' -- no match")), 0)
+        # Hidden second statements are still rejected, even after a comment.
+        for bad in ["SELECT 1 /* x */; DELETE FROM items", "SELECT 1; -- x\nDELETE FROM items"]:
+            with self.assertRaises(ValueError):
+                self.repo.run_select(bad)
+
     def test_exports(self):
         df = self.repo.all_lines()
         csv = self.system.exporter.to_csv(df, "lines", timestamp=False)

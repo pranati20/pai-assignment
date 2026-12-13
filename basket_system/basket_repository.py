@@ -298,12 +298,50 @@ class BasketRepository:
         return n
 
     # ------------------------------------------------------------- SQL console
+    @staticmethod
+    def _scan_sql(sql: str):
+        """Yield (char, in_quotes) for SQL text with -- and /* */ comments removed."""
+        i, n, quote = 0, len(sql), None
+        while i < n:
+            ch = sql[i]
+            if quote:
+                yield ch, True
+                if ch == quote:
+                    if i + 1 < n and sql[i + 1] == quote:  # doubled quote = escaped quote
+                        i += 1
+                        yield sql[i], True
+                    else:
+                        quote = None
+            elif ch in ("'", '"'):
+                quote = ch
+                yield ch, True
+            elif sql.startswith("--", i):
+                end = sql.find("\n", i)
+                i = n if end == -1 else end - 1
+                yield " ", False
+            elif sql.startswith("/*", i):
+                end = sql.find("*/", i + 2)
+                i = n if end == -1 else end + 1
+                yield " ", False
+            else:
+                yield ch, False
+            i += 1
+
+    @classmethod
+    def _strip_sql_comments(cls, sql: str) -> str:
+        """Remove comments (outside string literals) so the query can be wrapped safely."""
+        return "".join(ch for ch, _ in cls._scan_sql(sql))
+
+    @classmethod
+    def _has_semicolon_outside_quotes(cls, sql: str) -> bool:
+        return any(ch == ";" and not quoted for ch, quoted in cls._scan_sql(sql))
+
     def run_select(self, sql: str) -> pd.DataFrame:
         """Run a user-supplied read-only query (SELECT/WITH only, one statement)."""
-        statement = sql.strip().rstrip(";").strip()
+        statement = self._strip_sql_comments(sql).strip().rstrip(";").strip()
         if not statement:
             raise ValueError("Query is empty.")
-        if ";" in statement:
+        if self._has_semicolon_outside_quotes(statement):
             raise ValueError("Only a single statement is allowed.")
         if not re.match(r"^(select|with)\b", statement, re.IGNORECASE):
             raise ValueError("Only SELECT (or WITH ... SELECT) queries are allowed here.")
