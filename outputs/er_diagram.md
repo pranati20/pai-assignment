@@ -35,3 +35,5 @@ erDiagram
 - `basket_items` is the junction table resolving the many-to-many between transactions and items.
 - Constraints: `UNIQUE(member_id, transaction_date)`, `UNIQUE(transaction_id, item_id)`.
 - View `v_basket_lines` joins all four tables back into flat basket lines.
+- Indexes: `idx_transactions_member (member_id)`, `idx_transactions_date (transaction_date)`, `idx_basket_items_item (item_id)`.
+- Foreign keys are enforced (`PRAGMA foreign_keys = ON`); an item that is still used in a basket cannot be deleted.

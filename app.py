@@ -48,15 +48,15 @@ class DashboardUI:
     """User interaction: one method per page, all data access via BasketSystem."""
 
     PAGES = {
-        "📊  Overview": "page_overview",
-        "🧹  Data loading & cleaning": "page_data",
-        "🔎  Explore & filter": "page_filter",
-        "🗄️  SQL console": "page_sql",
-        "✏️  Manage records (CRUD)": "page_crud",
-        "🛍️  Basket analytics": "page_analytics",
-        "🧠  Algorithms (graph & heap)": "page_algorithms",
-        "🖼️  Charts gallery": "page_charts",
-        "📤  Export & activity log": "page_export",
+        "Overview": "page_overview",
+        "Data loading & cleaning": "page_data",
+        "Explore & filter": "page_filter",
+        "SQL console": "page_sql",
+        "Manage records (CRUD)": "page_crud",
+        "Basket analytics": "page_analytics",
+        "Algorithms (graph & heap)": "page_algorithms",
+        "Charts gallery": "page_charts",
+        "Export & activity log": "page_export",
     }
 
     def __init__(self, system: BasketSystem) -> None:
@@ -94,14 +94,19 @@ class DashboardUI:
     def run(self) -> None:
         brand()
         st.sidebar.divider()
-        page = st.sidebar.radio("Navigate", list(self.PAGES), label_visibility="collapsed")
+        page = st.session_state.setdefault("page", next(iter(self.PAGES)))
+        for label in self.PAGES:
+            if st.sidebar.button(label, key=f"nav_{label}", width="stretch",
+                                 type="primary" if label == page else "secondary"):
+                st.session_state["page"] = page = label
+                st.rerun()
         st.sidebar.divider()
         st.sidebar.caption(f"Database: `{self.system.config.database_path.name}`")
         getattr(self, self.PAGES[page])()
 
     # ================================================================ pages
     def page_overview(self) -> None:
-        page_header("Supermarket basket overview", "Key figures and trends across all members and baskets", "📊")
+        page_header("Supermarket basket overview", "Key figures and trends across all members and baskets")
         a = self.analytics()
         ov = a.overview()
         cols = st.columns(5)
@@ -135,7 +140,7 @@ class DashboardUI:
 
     # ---------------------------------------------------------------------
     def page_data(self) -> None:
-        page_header("Data loading & cleaning", "Import, validate and clean the CSV, then rebuild the database", "🧹")
+        page_header("Data loading & cleaning", "Import, validate and clean the CSV, then rebuild the database")
         st.write("Import the CSV, validate it, clean it and rebuild the SQLite database. "
                  "**Re-importing replaces any CRUD edits.**")
         c1, c2 = st.columns(2)
@@ -205,7 +210,7 @@ class DashboardUI:
 
     # ---------------------------------------------------------------------
     def page_filter(self) -> None:
-        page_header("Explore & filter", "Slice basket data by member, item, date and basket size", "🔎")
+        page_header("Explore & filter", "Slice basket data by member, item, date and basket size")
         lines = self.lines()
         dmin = pd.to_datetime(lines["transaction_date"]).min().date()
         dmax = pd.to_datetime(lines["transaction_date"]).max().date()
@@ -270,7 +275,7 @@ class DashboardUI:
 
     # ---------------------------------------------------------------------
     def page_sql(self) -> None:
-        page_header("SQL console", "Run read-only queries against the SQLite database", "🗄️")
+        page_header("SQL console", "Run read-only queries against the SQLite database")
         st.caption("Read-only: only SELECT / WITH queries run, on a read-only connection.")
         example = st.selectbox("Example queries", list(SUMMARY_QUERIES))
         sql = st.text_area("SQL", value=textwrap.dedent(SUMMARY_QUERIES[example]).strip(),
@@ -306,7 +311,7 @@ class DashboardUI:
             st.error(str(exc))
 
     def page_crud(self) -> None:
-        page_header("Manage records", "Create, view, update and delete basket items", "✏️")
+        page_header("Manage records", "Create, view, update and delete basket items")
         repo = self.system.repo
         t_add, t_view, t_upd, t_del = st.tabs(["Add", "View basket", "Update", "Delete"])
 
@@ -377,7 +382,7 @@ class DashboardUI:
 
     # ---------------------------------------------------------------------
     def page_analytics(self) -> None:
-        page_header("Basket analytics", "Item popularity, member behaviour, trends and combinations", "🛍️")
+        page_header("Basket analytics", "Item popularity, member behaviour, trends and combinations")
         a = self.analytics()
         top_n = st.slider("Rows to show", 5, 30, self.system.config.top_n)
         t = st.tabs(["Items", "Members", "Activity over time", "Basket size",
@@ -436,7 +441,7 @@ class DashboardUI:
 
     # ---------------------------------------------------------------------
     def page_algorithms(self) -> None:
-        page_header("Data structures & algorithms", "Co-occurrence graph, BFS and heap-based top-k ranking", "🧠")
+        page_header("Data structures & algorithms", "Co-occurrence graph, BFS and heap-based top-k ranking")
         alg = self.algorithms()
         g = alg.graph
         st.markdown(
@@ -493,7 +498,7 @@ class DashboardUI:
 
     # ---------------------------------------------------------------------
     def page_charts(self) -> None:
-        page_header("Charts gallery", "Report-ready static charts", "🖼️")
+        page_header("Charts gallery", "Report-ready static charts")
         st.caption("Static matplotlib versions of the key charts, for reports. "
                    "Use the button to save them as PNG files.")
         figs = self._static_figures()
@@ -521,7 +526,7 @@ class DashboardUI:
 
     # ---------------------------------------------------------------------
     def page_export(self) -> None:
-        page_header("Export & activity log", "Download reports and review recent system activity", "📤")
+        page_header("Export & activity log", "Download reports and review recent system activity")
         a, alg = self.analytics(), self.algorithms()
         report = {
             "Overview": pd.DataFrame(list(a.overview().items()), columns=["metric", "value"]).astype(str),

@@ -21,7 +21,7 @@ TEXT_PRIMARY = "#191919"
 TEXT_SECONDARY = "#666666"
 GRID = "#e6e6e6"
 EDGE = "#9c9c9c"
-CHART_TEAL = "#2dd4bf"   # accent for the dark dashboard (Altair charts)
+CHART_TEAL = "#14b8a6"   # accent for the dashboard (Altair charts)
 
 
 def _style(ax, title: str, xlabel: str = "", ylabel: str = "") -> None:
@@ -171,7 +171,7 @@ class InteractiveCharts:
         points = base.mark_point(color=CHART_TEAL, filled=True, size=70).encode(
             y=f"{y}:Q",
             opacity=alt.condition(hover, alt.value(1), alt.value(0)))
-        rule = base.mark_rule(color="#94a3c4").encode(
+        rule = base.mark_rule(color="#64748b").encode(
             opacity=alt.condition(hover, alt.value(0.6), alt.value(0)),
             tooltip=[alt.Tooltip(f"{x}:T", title="Period", format=time_format),
                      alt.Tooltip(f"{y}:Q", title=y_title, format=",")]
