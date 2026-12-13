@@ -10,7 +10,7 @@ Date, itemDescription), with a Streamlit dashboard as the user interface.
 |---|---|
 | Loading & cleaning | Validates columns; handles missing values, invalid member numbers, invalid dates; trims/lower-cases item names; merges repeated member-date-item rows into a `quantity`; builds a basket id (`member_YYYYMMDD`) |
 | SQL database | Normalised SQLite schema (`members`, `items`, `transactions`, `basket_items`) with primary/foreign keys, `ON DELETE CASCADE`, indexes on member, date and item, and a `v_basket_lines` view |
-| CRUD | Add, view, update and delete basket lines and whole baskets, with input validation |
+| CRUD | Add, view, update and delete basket lines and whole baskets, with input validation. Update is limited to a line's quantity or item; a basket's member and date form its identifier, so changing them means deleting and re-adding |
 | Search & filter | By member, exact item, item text, date range, year, month and basket size (any combination) |
 | SQL console | Run read-only `SELECT` queries; 8 ready-made example queries |
 | Analytics | Totals; most and least purchased items; member activity; daily, weekly and monthly trends; weekday pattern; basket-size statistics; common pairs and triples; repeat purchases; "customers who bought X also bought…" with confidence and lift |
@@ -45,9 +45,14 @@ logs/activity.log          user activity log (generated)
 
 ## Installation
 
-Requires Python 3.10 or later.
+Requires Python 3.10 or later. Tested on a fresh clone with pandas 2.2 and pandas 3.1
+(all 28 tests pass on both).
 
 ```bash
+git clone https://github.com/pranati20/pai-assignment.git
+cd pai-assignment
+python -m venv venv
+venv\Scripts\activate          # Windows  (macOS/Linux: source venv/bin/activate)
 pip install -r requirements.txt
 ```
 
