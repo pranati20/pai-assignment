@@ -65,7 +65,8 @@ class TestDataLoader(unittest.TestCase):
     def test_loads_as_text(self):
         df = DataLoader().load(io.StringIO(SAMPLE_CSV))
         self.assertEqual(len(df), 16)
-        self.assertTrue((df.dtypes == object).all())
+        # pandas 2 stores text as object, pandas 3 as a string dtype
+        self.assertTrue(all(pd.api.types.is_string_dtype(t) for t in df.dtypes))
 
 
 class TestDataCleaner(unittest.TestCase):
